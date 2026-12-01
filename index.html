@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuliana Muti Afifah, S.T. — Mining Engineering Portfolio</title>
+    <meta name="description" content="Portofolio Yuliana Muti Afifah, S.T. — Sarjana Teknik Pertambangan ITERA (IPK 3.43/4.00). Operasi Tambang, Carbon & Reclamation GIS, HSE (K3 ISO 45001), dan CSR.">
+
+    <!-- Google Fonts: Instrument Serif (Editorial Accent), Plus Jakarta Sans (Clean Modern Web), JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0e0d;
+            --bg-soft: #121513;
+            --surface: rgba(255, 255, 255, 0.035);
+            --text: #f2f1ed;
+            --text-muted: #9aa29d;
+            --text-dim: #666e69;
+
+            --copper: #dca058;
+            --copper-soft: rgba(220, 160, 88, 0.14);
+            --emerald: #34d399;
+            --emerald-soft: rgba(52, 211, 153, 0.12);
+
+            --line: rgba(242, 241, 237, 0.11);
+            --line-strong: rgba(220, 160, 88, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px;
+        }
+
+        body {
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.68;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .serif {
+            font-family: "Instrument Serif", Georgia, serif;
+            font-weight: 400;
+        }
+
+        .mono {
+            font-family: "JetBrains Mono", ui-monospace, monospace;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1140px, calc(100% - 3rem));
+            margin-inline: auto;
+        }
+
+        /* Top Copper Scroll Progress Line */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2.5px;
+            width: 0%;
+            z-index: 250;
+            background: linear-gradient(90deg, var(--emerald), var(--copper));
+            box-shadow: 0 0 12px rgba(220, 160, 88, 0.6);
+            transition: width 0.08s linear;
+            pointer-events: none;
+        }
+
+        /* Subtle Right-Edge Slide Section Indicator Dots */
+        .slide-dots {
+            position: fixed;
+            right: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 95;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+
+        .slide-dot-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.25s;
+        }
+
+        .slide-dot-label {
+            opacity: 0;
+            transform: translateX(6px);
+            background: rgba(12, 14, 13, 0.88);
+            border: 1px solid var(--line);
+            padding: 0.16rem 0.45rem;
+            border-radius: 6px;
+            transition: opacity 0.22s, transform 0.22s;
+            pointer-events: none;
+        }
+
+        .slide-dot-link:hover .slide-dot-label {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-dot-pip {
+            width: 7px;
+            height: 7px;
+            border-radius: 99px;
+            background: rgba(242, 241, 237, 0.28);
+            transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, box-shadow 0.3s;
+        }
+
+        .slide-dot-link:hover .slide-dot-pip {
+            background: var(--text);
+        }
+
+        .slide-dot-link.active {
+            color: var(--copper);
+        }
+
+        .slide-dot-link.active .slide-dot-pip {
+            height: 24px;
+            background: var(--copper);
+            box-shadow: 0 0 12px rgba(220, 160, 88, 0.55);
+        }
+
+        /* Subtle Ambient Topographic Lines Background (Continuous, Calm, Non-Distracting) */
+        .ambient-topo {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.22;
+            background-image:
+                radial-gradient(circle at 18% 35%, rgba(220, 160, 88, 0.09), transparent 45%),
+                radial-gradient(circle at 82% 70%, rgba(52, 211, 153, 0.07), transparent 45%);
+        }
+
+        .ambient-topo svg {
+            width: 100%;
+            height: 100%;
+            opacity: 0.45;
+        }
+
+        main, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =====================================================================
+           FLOATING GLASS PILL NAVIGATION (WEB-NATIVE MODERN PORTFOLIO)
+           ===================================================================== */
+        .nav-wrap {
+            position: fixed;
+            top: 1.25rem;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            padding: 0 1rem;
+            pointer-events: none;
+        }
+
+        .floating-nav {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.42rem 0.5rem 0.42rem 1.15rem;
+            border-radius: 999px;
+            background: rgba(15, 18, 16, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(242, 241, 237, 0.14);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+        }
+
+        .nav-brand {
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-right: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .nav-brand-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--copper);
+            box-shadow: 0 0 10px var(--copper);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+        }
+
+        .nav-links a {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 0.46rem 0.85rem;
+            border-radius: 999px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-links a.nav-contact {
+            background: var(--text);
+            color: var(--bg);
+            font-weight: 600;
+            margin-left: 0.35rem;
+        }
+
+        .nav-links a.nav-contact:hover {
+            background: var(--copper);
+            color: #0c0e0d;
+        }
+
+        /* =====================================================================
+           FULL-BLEED CINEMATIC MINING HERO (100VH — ZERO BOXED SLIDE LOOK)
+           ===================================================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 7.5rem 0 3.25rem;
+            overflow: hidden;
+        }
+
+        .hero-bg-media {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 45%;
+            filter: brightness(0.46) contrast(1.06) saturate(0.9);
+            transform: scale(1.06);
+            will-change: transform;
+        }
+
+        /* Hero Choreographed Slide-Up Entrance */
+        .hero-anim {
+            opacity: 0;
+            transform: translateY(34px);
+            animation: heroSlideIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-anim.delay-1 { animation-delay: 0.1s; }
+        .hero-anim.delay-2 { animation-delay: 0.24s; }
+        .hero-anim.delay-3 { animation-delay: 0.42s; }
+
+        @keyframes heroSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Seamless dark atmospheric fade into the page below */
+        .hero-bg-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 75% 28%, rgba(220, 160, 88, 0.12), transparent 48%),
+                linear-gradient(180deg, rgba(12, 14, 13, 0.38) 0%, rgba(12, 14, 13, 0.56) 52%, #0c0e0d 97%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.76rem;
+            color: var(--copper);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-kicker-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--emerald);
+            box-shadow: 0 0 10px var(--emerald);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.28fr 0.72fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.55rem, 5.2vw, 4.45rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            font-weight: 600;
+            max-width: 15ch;
+            margin-bottom: 1.45rem;
+        }
+
+        .hero-title em {
+            font-family: "Instrument Serif", Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--copper);
+            letter-spacing: 0;
+        }
+
+        .hero-intro {
+            font-size: 1rem;
+            color: #c8cec9;
+            max-width: 54ch;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-intro strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Editorial Portrait Frame in Hero */
+        .hero-portrait-card {
+            position: relative;
+            max-width: 340px;
+            width: 100%;
+            justify-self: end;
+            padding: 0.55rem;
+            border-radius: 22px;
+            background: rgba(18, 22, 20, 0.72);
+            border: 1px solid rgba(220, 160, 88, 0.32);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-portrait-frame {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            background: #141816;
+        }
+
+        .hero-portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            display: block;
+            filter: contrast(1.03);
+        }
+
+        .hero-portrait-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(12, 14, 13, 0) 54%, rgba(12, 14, 13, 0.86) 100%);
+            pointer-events: none;
+        }
+
+        .hero-portrait-caption {
+            position: absolute;
+            left: 1rem;
+            right: 1rem;
+            bottom: 0.9rem;
+            z-index: 2;
+        }
+
+        .hero-portrait-name {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .hero-portrait-sub {
+            font-size: 0.72rem;
+            color: var(--copper);
+            margin-top: 0.2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.78rem 1.45rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .btn-primary {
+            background: var(--copper);
+            color: #0c0e0d;
+        }
+
+        .btn-primary:hover {
+            background: #eab36c;
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(242, 241, 237, 0.2);
+            color: var(--text);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--copper);
+            color: var(--copper);
+            transform: translateY(-2px);
+        }
+
+        /* Editorial Metadata Ticker Bar under Hero */
+        .meta-strip {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            padding: 1.45rem 0;
+            background: rgba(255, 255, 255, 0.015);
+        }
+
+        .meta-strip-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .meta-cell-label {
+            font-size: 0.68rem;
+            color: var(--text-dim);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-cell-val {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .meta-cell-val span {
+            color: var(--copper);
+        }
+
+        /* =====================================================================
+           SECTION COMMON — CLEAN EDITORIAL SPACING (NO HEAVY BOXES)
+           ===================================================================== */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .eyebrow {
+            font-size: 0.72rem;
+            color: var(--copper);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 0.7rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 3.6vw, 3rem);
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            font-weight: 600;
+        }
+
+        .section-title em {
+            font-family: "Instrument Serif", Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--copper);
+        }
+
+        /* Filter Tabs — Clean Underline Style */
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.35rem 0;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .filter-btn:hover {
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            color: var(--copper);
+            border-bottom-color: var(--copper);
+        }
+
+        /* =====================================================================
+           EDITORIAL ALTERNATING PROJECT SHOWCASE (MAGAZINE / AWWWARDS STYLE)
+           ===================================================================== */
+        .work-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .work-item {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 3.25rem;
+            align-items: center;
+            padding: 3.25rem 0;
+            border-top: 1px solid var(--line);
+            transition: opacity 0.25s;
+        }
+
+        .work-item:last-child {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .work-item.reverse .work-media {
+            order: 2;
+        }
+
+        .work-item.is-hidden {
+            display: none;
+        }
+
+        .work-media {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 0.6rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(242, 241, 237, 0.14);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .work-media:hover {
+            border-color: rgba(220, 160, 88, 0.45);
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.52);
+        }
+
+        .work-media-inner {
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .work-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .work-media:hover img {
+            transform: scale(1.025);
+        }
+
+        .work-index {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            letter-spacing: 0.12em;
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .work-index .tag-live {
+            color: var(--emerald);
+            background: var(--emerald-soft);
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+        }
+
+        .work-info h3 {
+            font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+            line-height: 1.22;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.9rem;
+            font-weight: 600;
+        }
+
+        .work-info p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.35rem;
+        }
+
+        .work-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            font-size: 0.76rem;
+            color: var(--text-dim);
+            padding: 0.85rem 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 1.45rem;
+        }
+
+        .work-specs strong {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .work-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .link-underline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--copper);
+            padding-bottom: 0.2rem;
+            border-bottom: 1px solid rgba(220, 160, 88, 0.45);
+            cursor: pointer;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .link-underline:hover {
+            color: #f3c485;
+            border-bottom-color: #f3c485;
+        }
+
+        .link-subtle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .link-subtle:hover {
+            color: var(--text);
+        }
+
+        /* =====================================================================
+           EXPERIENCE LEDGER (HAIRLINE ROWS — CLEAN, READABLE, ZERO SLIDE BOXES)
+           ===================================================================== */
+        .ledger-section {
+            padding: 5.5rem 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .ledger-group-title {
+            font-size: 0.74rem;
+            color: var(--text-dim);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin: 3rem 0 1rem;
+        }
+
+        .ledger-group-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .ledger {
+            border-top: 1px solid var(--line);
+        }
+
+        .ledger-row {
+            display: grid;
+            grid-template-columns: 190px 1fr 1.25fr;
+            gap: 2rem;
+            padding: 1.85rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            border-left: 2px solid transparent;
+            align-items: start;
+            transition: background 0.28s ease, border-left-color 0.28s ease, transform 0.28s ease;
+        }
+
+        .ledger-row:hover {
+            background: rgba(255, 255, 255, 0.025);
+            border-left-color: var(--copper);
+            transform: translateX(6px);
+        }
+
+        .ledger-period {
+            font-size: 0.76rem;
+            color: var(--copper);
+            padding-top: 0.2rem;
+        }
+
+        .ledger-role h3 {
+            font-size: 1.08rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 0.25rem;
+        }
+
+        .ledger-org {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .ledger-detail {
+            font-size: 0.91rem;
+            color: var(--text-muted);
+        }
+
+        .ledger-detail strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .ledger-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.75rem;
+        }
+
+        .ledger-pill {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            border: 1px solid var(--line);
+            padding: 0.2rem 0.58rem;
+            border-radius: 999px;
+        }
+
+        .ledger-pill.emerald {
+            color: var(--emerald);
+            border-color: rgba(52, 211, 153, 0.3);
+            background: var(--emerald-soft);
+        }
+
+        /* Compact 2-Column Toolkit & Certifications Footer inside About/Experience */
+        .creds-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 4rem;
+            padding-top: 3.5rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .creds-col h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .cert-line {
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .cert-line:first-of-type {
+            border-top: 1px solid var(--line);
+        }
+
+        .cert-line strong {
+            font-size: 0.92rem;
+            font-weight: 600;
+            display: block;
+        }
+
+        .cert-line small {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .cert-badge {
+            font-size: 0.7rem;
+            color: var(--emerald);
+            white-space: nowrap;
+        }
+
+        .tools-flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .tool-tag {
+            font-size: 0.82rem;
+            color: var(--text);
+            padding: 0.44rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .tool-tag:hover {
+            border-color: var(--copper);
+            color: var(--copper);
+        }
+
+        /* =====================================================================
+           MINIMAL EDITORIAL CONTACT STATEMENT
+           ===================================================================== */
+        .contact-section {
+            padding: 6.5rem 0 4.5rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .contact-headline {
+            font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            font-weight: 600;
+            max-width: 18ch;
+            margin-bottom: 1.75rem;
+        }
+
+        .contact-headline em {
+            font-family: "Instrument Serif", Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--copper);
+        }
+
+        .contact-email-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-email-big {
+            font-size: clamp(1.2rem, 2.5vw, 1.9rem);
+            font-weight: 600;
+            color: var(--text);
+            border-bottom: 1px solid var(--line-strong);
+            padding-bottom: 0.2rem;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .contact-email-big:hover {
+            color: var(--copper);
+            border-bottom-color: var(--copper);
+        }
+
+        .copy-pill {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-pill:hover {
+            border-color: var(--copper);
+            color: var(--copper);
+        }
+
+        .contact-socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.75rem;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .contact-socials a {
+            transition: color 0.2s;
+        }
+
+        .contact-socials a:hover {
+            color: var(--copper);
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 2rem 0 2.5rem;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        /* =====================================================================
+           LIGHTBOX MODAL & TOAST
+           ===================================================================== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(6, 8, 7, 0.88);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            padding: 1.25rem;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            background: #141816;
+            border: 1px solid rgba(242, 241, 237, 0.16);
+            border-radius: 18px;
+            max-width: 780px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.85rem 1.25rem;
+            border-bottom: 1px solid var(--line);
+            background: #101311;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(242, 241, 237, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            border-color: var(--copper);
+            color: var(--copper);
+        }
+
+        .modal-img {
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: contain;
+            background: #ffffff;
+            display: block;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .modal-body {
+            padding: 1.85rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .modal-cols {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .modal-cols h5 {
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--copper);
+            margin-bottom: 0.4rem;
+        }
+
+        .modal-cols p {
+            font-size: 0.89rem;
+            color: var(--text-muted);
+        }
+
+        .toast {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            z-index: 300;
+            background: #1a1f1c;
+            border: 1px solid var(--copper);
+            color: var(--text);
+            padding: 0.7rem 1.1rem;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            display: none;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        /* Directional Smooth Slide-In Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.slide-left {
+            transform: translateX(-56px);
+        }
+
+        .reveal.slide-right {
+            transform: translateX(56px);
+        }
+
+        .reveal.slide-scale {
+            transform: translateY(28px) scale(0.96);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        .reveal[data-delay="1"] { transition-delay: 0.08s; }
+        .reveal[data-delay="2"] { transition-delay: 0.16s; }
+        .reveal[data-delay="3"] { transition-delay: 0.24s; }
+        .reveal[data-delay="4"] { transition-delay: 0.32s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-anim,
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* =====================================================================
+           RESPONSIVE
+           ===================================================================== */
+        @media (max-width: 1120px) {
+            .slide-dots {
+                display: none;
+            }
+        }
+        @media (max-width: 900px) {
+            .hero-grid,
+            .work-item,
+            .ledger-row,
+            .creds-split,
+            .modal-cols {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-portrait-card {
+                justify-self: start;
+                max-width: 300px;
+            }
+
+            .work-item.reverse .work-media {
+                order: 0;
+            }
+
+            .meta-strip-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                width: calc(100% - 2rem);
+            }
+
+            .nav-brand {
+                margin-right: 0.5rem;
+                font-size: 0.78rem;
+            }
+
+            .nav-links a {
+                padding: 0.4rem 0.58rem;
+                font-size: 0.75rem;
+            }
+
+            .nav-links a.hide-xs {
+                display: none;
+            }
+
+            .section {
+                padding: 4.25rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Hairline -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Right-Edge Smooth Slide Navigation Dots -->
+    <aside class="slide-dots mono" id="slideDots" aria-label="Navigasi bagian halaman">
+        <a href="#top" class="slide-dot-link active" data-section="top">
+            <span class="slide-dot-label">Intro</span>
+            <span class="slide-dot-pip"></span>
+        </a>
+        <a href="#work" class="slide-dot-link" data-section="work">
+            <span class="slide-dot-label">Proyek</span>
+            <span class="slide-dot-pip"></span>
+        </a>
+        <a href="#experience" class="slide-dot-link" data-section="experience">
+            <span class="slide-dot-label">Pengalaman</span>
+            <span class="slide-dot-pip"></span>
+        </a>
+        <a href="#credentials" class="slide-dot-link" data-section="credentials">
+            <span class="slide-dot-label">Sertifikasi</span>
+            <span class="slide-dot-pip"></span>
+        </a>
+        <a href="#contact" class="slide-dot-link" data-section="contact">
+            <span class="slide-dot-label">Kontak</span>
+            <span class="slide-dot-pip"></span>
+        </a>
+    </aside>
+
+    <!-- Subtle Ambient Topographic Contour Lines -->
+    <div class="ambient-topo" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+            <path d="M-80 220 C 260 120, 540 310, 880 190 C 1140 100, 1340 170, 1520 120" stroke="#dca058" stroke-opacity="0.28" stroke-width="1"/>
+            <path d="M-80 310 C 280 210, 560 400, 910 275 C 1170 185, 1360 250, 1520 205" stroke="#dca058" stroke-opacity="0.18" stroke-width="1"/>
+            <path d="M-80 560 C 240 480, 620 650, 980 520 C 1220 435, 1380 500, 1520 465" stroke="#34d399" stroke-opacity="0.22" stroke-width="1"/>
+            <path d="M-80 650 C 260 575, 640 735, 1000 605 C 1240 520, 1400 580, 1520 550" stroke="#34d399" stroke-opacity="0.14" stroke-width="1"/>
+        </svg>
+    </div>
+
+    <!-- Floating Glass Pill Navigation -->
+    <header class="nav-wrap">
+        <nav class="floating-nav" aria-label="Navigasi utama">
+            <a href="#top" class="nav-brand">
+                <span class="nav-brand-dot"></span>
+                <span>Yuliana M. Afifah</span>
+            </a>
+            <div class="nav-links">
+                <a href="#work">Proyek</a>
+                <a href="#experience">Pengalaman</a>
+                <a href="#credentials" class="hide-xs">Sertifikasi</a>
+                <a href="#contact" class="nav-contact">Kontak</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top">
+        <!-- FULL-BLEED CINEMATIC OPEN-PIT MINE HERO -->
+        <section class="hero" id="hero">
+            <div class="hero-bg-media" aria-hidden="true">
+                <img src="assets/hero-openpit-mine.jpg" alt="" id="heroParallaxImg">
+            </div>
+
+            <div class="container hero-content" id="heroContent">
+                <div class="hero-grid">
+                    <div>
+                        <div class="hero-kicker mono hero-anim delay-1">
+                            <span class="hero-kicker-dot"></span>
+                            <span>Mining Engineer · HSE (K3) · Carbon GIS · CSR</span>
+                        </div>
+
+                        <h1 class="hero-title hero-anim delay-2">
+                            Menambang dengan Data,<br>Menjaga Bumi dengan <em>Presisi</em>.
+                        </h1>
+
+                        <p class="hero-intro hero-anim delay-3">
+                            Saya <strong>Yuliana Muti Afifah, S.T.</strong> — lulusan <strong>S1 Teknik Pertambangan ITERA (IPK 3.43/4.00)</strong> yang menghubungkan efisiensi operasi tambang (<em>cycle time & match factor</em>) dengan keselamatan kerja (<strong>ISO 45001</strong>), perencanaan CSR, dan pemetaan emisi karbon pascatambang.
+                        </p>
+
+                        <div class="hero-cta-row hero-anim delay-3">
+                            <a href="#work" class="btn btn-primary">Lihat Proyek ↓</a>
+                            <a href="https://mutiafifah24.github.io/portofolioemisikarbon/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WebGIS Karbon ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-portrait-card hero-anim delay-2">
+                        <div class="hero-portrait-frame">
+                            <img src="assets/yuliana-portrait.jpg" alt="Yuliana Muti Afifah, S.T. — Teknik Pertambangan ITERA">
+                            <div class="hero-portrait-caption">
+                                <div class="hero-portrait-name">Yuliana Muti Afifah, S.T.</div>
+                                <div class="hero-portrait-sub mono">Teknik Pertambangan ITERA · GPA 3.43</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLEAN EDITORIAL METADATA STRIP -->
+        <div class="meta-strip">
+            <div class="container meta-strip-grid">
+                <div class="reveal" data-delay="1">
+                    <div class="meta-cell-label mono">Pendidikan</div>
+                    <div class="meta-cell-val">Teknik Pertambangan ITERA <span>(3.43)</span></div>
+                </div>
+                <div class="reveal" data-delay="2">
+                    <div class="meta-cell-label mono">Site Experience</div>
+                    <div class="meta-cell-val">PT Bara Selaras Resources <span>· Lahat</span></div>
+                </div>
+                <div class="reveal" data-delay="3">
+                    <div class="meta-cell-label mono">Sertifikasi BSN</div>
+                    <div class="meta-cell-val">ISO 45001 (SMK3) & <span>ISO 31000</span></div>
+                </div>
+                <div class="reveal" data-delay="4">
+                    <div class="meta-cell-label mono">Digital Portfolio</div>
+                    <div class="meta-cell-val">3 Live Apps <span>(WebGIS · K3 · CSR)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SELECTED WORK: EDITORIAL ALTERNATING ROWS -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-top reveal">
+                    <div>
+                        <span class="eyebrow mono">Selected Work — 01 / 04</span>
+                        <h2 class="section-title">Proyek <em>Mining, ESG & HSE</em></h2>
+                    </div>
+
+                    <div class="filter-row" id="filterRow">
+                        <button class="filter-btn active" data-filter="all">Semua</button>
+                        <button class="filter-btn" data-filter="carbon">Carbon & Reklamasi</button>
+                        <button class="filter-btn" data-filter="hse">HSE / K3</button>
+                        <button class="filter-btn" data-filter="csr">CSR Tambang</button>
+                    </div>
+                </div>
+
+                <div class="work-list">
+                    <!-- Project 01 -->
+                    <article class="work-item" data-cat="carbon">
+                        <div class="work-media open-modal reveal slide-left" data-id="p1">
+                            <div class="work-media-inner">
+                                <img src="assets/project-carbon.jpeg" alt="Carbon Emission Estimation and Spatial Analysis in Lampung Province">
+                            </div>
+                        </div>
+                        <div class="work-info reveal slide-right" data-delay="1">
+                            <div class="work-index mono">
+                                <span>01 // ENVIRONMENTAL GIS</span>
+                                <span class="tag-live">LIVE WEBGIS</span>
+                            </div>
+                            <h3>Carbon Emission Estimation & Spatial Analysis</h3>
+                            <p>Penilaian stok dan emisi karbon skala Provinsi Lampung menggunakan data tutupan lahan, dataset ESA CCI Biomass, Google Earth Engine, ArcGIS, dan QGIS yang divisualisasikan ke dalam peta WebGIS interaktif.</p>
+                            <div class="work-specs mono">
+                                <span><strong>Area:</strong> Provinsi Lampung</span>
+                                <span><strong>Stack:</strong> GEE · ArcGIS · QGIS</span>
+                            </div>
+                            <div class="work-links">
+                                <a href="https://mutiafifah24.github.io/portofolioemisikarbon/" target="_blank" rel="noopener noreferrer" class="link-underline">Buka Live WebGIS ↗</a>
+                                <button type="button" class="link-subtle open-modal" data-id="p1">Detail Metodologi →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 02 -->
+                    <article class="work-item reverse" data-cat="hse">
+                        <div class="work-media open-modal reveal slide-right" data-id="p2">
+                            <div class="work-media-inner">
+                                <img src="assets/project-hse.jpeg" alt="K3 Inspection and Corrective Action Monitoring Dashboard">
+                            </div>
+                        </div>
+                        <div class="work-info reveal slide-left" data-delay="1">
+                            <div class="work-index mono">
+                                <span>02 // OCCUPATIONAL HEALTH & SAFETY</span>
+                                <span class="tag-live">LIVE DASHBOARD</span>
+                            </div>
+                            <h3>K3 Inspection & Corrective Action Dashboard</h3>
+                            <p>Sistem pemantauan Keselamatan & Kesehatan Kerja (K3) untuk mencatat temuan inspeksi lapangan, kategori bahaya (APD, bekerja di ketinggian, kelistrikan, scaffolding), tren near-miss, serta status tindakan perbaikan.</p>
+                            <div class="work-specs mono">
+                                <span><strong>KPI:</strong> 145.280 Jam Aman · 240 Hari Zero Accident</span>
+                                <span><strong>Standar:</strong> ISO 45001</span>
+                            </div>
+                            <div class="work-links">
+                                <a href="https://mutiafifah24.github.io/Portofolio_K3/#tabel-temuan" target="_blank" rel="noopener noreferrer" class="link-underline">Buka Dashboard K3 ↗</a>
+                                <button type="button" class="link-subtle open-modal" data-id="p2">Detail Metodologi →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 03 -->
+                    <article class="work-item" data-cat="csr">
+                        <div class="work-media open-modal reveal slide-left" data-id="p3">
+                            <div class="work-media-inner">
+                                <img src="assets/project-csr.jpeg" alt="CSR Program Planning around PT Aneka Sumberbumi Jaya">
+                            </div>
+                        </div>
+                        <div class="work-info reveal slide-right" data-delay="1">
+                            <div class="work-index mono">
+                                <span>03 // SUSTAINABLE MINING & CSR</span>
+                                <span class="tag-live">LIVE DASHBOARD</span>
+                            </div>
+                            <h3>CSR Program Planning — PT Aneka Sumberbumi Jaya</h3>
+                            <p>Perencanaan program tanggung jawab sosial dan pemberdayaan masyarakat lingkar tambang lintas 3 sektor (Pendidikan, Ekonomi, Kesehatan & Infrastruktur) mencakup 12 inisiatif strategis dengan alokasi anggaran terukur.</p>
+                            <div class="work-specs mono">
+                                <span><strong>Anggaran:</strong> Rp 226 Juta · 12 Program</span>
+                                <span><strong>Periode:</strong> 5 Bulan</span>
+                            </div>
+                            <div class="work-links">
+                                <a href="https://mutiafifah24.github.io/dashnoard-csr/" target="_blank" rel="noopener noreferrer" class="link-underline">Buka Dashboard CSR ↗</a>
+                                <button type="button" class="link-subtle open-modal" data-id="p3">Detail Metodologi →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 04 -->
+                    <article class="work-item reverse" data-cat="carbon">
+                        <div class="work-media open-modal reveal slide-right" data-id="p4">
+                            <div class="work-media-inner">
+                                <img src="assets/project-reclamation.jpeg" alt="Analisis Emisi Karbon Area Bekas Galian Tambang Batubara">
+                            </div>
+                        </div>
+                        <div class="work-info reveal slide-left" data-delay="1">
+                            <div class="work-index mono">
+                                <span>04 // FINAL RESEARCH PROJECT · 2026</span>
+                            </div>
+                            <h3>Emisi Karbon & Deforestasi Bekas Tambang Batubara</h3>
+                            <p>Riset tugas akhir di Desa Gedong Haji, Lampung Tengah: memetakan perubahan tutupan lahan multi-temporal (2005–2024), distribusi unsur logam tanah (Fe, Mn, Zn, Cu), dan menghitung stok serta emisi karbon berbasis persamaan alometrik IPCC Tier 1.</p>
+                            <div class="work-specs mono">
+                                <span><strong>Lokasi:</strong> Gedong Haji, Lampung Tengah</span>
+                                <span><strong>Metode:</strong> ArcGIS · QGIS · IPCC Tier 1</span>
+                            </div>
+                            <div class="work-links">
+                                <button type="button" class="link-underline open-modal" data-id="p4">Baca Ringkasan Riset →</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE LEDGER (CLEAN HAIRLINE EDITORIAL ROWS) -->
+        <section class="ledger-section" id="experience">
+            <div class="container">
+                <div class="section-top reveal" style="margin-bottom:2.75rem;">
+                    <div>
+                        <span class="eyebrow mono">Track Record</span>
+                        <h2 class="section-title">Pengalaman <em>Lapangan, Lab & Organisasi</em></h2>
+                    </div>
+                </div>
+
+                <!-- Group 1: Internships -->
+                <div class="ledger-group-title mono reveal">01 // Pengalaman Magang Industri & Fakultas</div>
+                <div class="ledger reveal">
+                    <div class="ledger-row">
+                        <div class="ledger-period mono">Jun – Jul 2025</div>
+                        <div class="ledger-role">
+                            <h3>Production Intern — Engineering Dept</h3>
+                            <div class="ledger-org">PT Bara Selaras Resources · Lahat, Sumsel</div>
+                        </div>
+                        <div class="ledger-detail">
+                            Mengevaluasi <strong>produktivitas alat gali-muat dan alat angkut</strong> pada operasi <em>coal getting</em> (loading & hauling), menganalisis <strong>cycle time</strong> dan <strong>match factor</strong> di Excel, memverifikasi data produksi aktual vs target perusahaan, dan menyusun laporan evaluasi operasional.
+                            <div class="ledger-metrics mono">
+                                <span class="ledger-pill emerald">Coal Getting</span>
+                                <span class="ledger-pill">Cycle Time</span>
+                                <span class="ledger-pill">Match Factor</span>
+                                <span class="ledger-pill">Actual vs Target</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ledger-row">
+                        <div class="ledger-period mono">Jan – Jul 2026</div>
+                        <div class="ledger-role">
+                            <h3>Administrative & Lab Assistant Intern</h3>
+                            <div class="ledger-org">Fakultas Teknologi Industri (FTI) ITERA</div>
+                        </div>
+                        <div class="ledger-detail">
+                            Mendukung operasional administrasi akademik, surat-menyurat, dan pengelolaan arsip FTI ITERA selama 7 bulan sekaligus mengelola media sosial Instagram resmi <strong>Program Studi Teknik Pertambangan ITERA</strong> (perencanaan & desain konten Canva).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2: Laboratory Teaching Assistant -->
+                <div class="ledger-group-title mono reveal">02 // Asisten Praktikum Laboratorium (ITERA)</div>
+                <div class="ledger reveal">
+                    <div class="ledger-row">
+                        <div class="ledger-period mono">Jan – Jun 2026</div>
+                        <div class="ledger-role">
+                            <h3>Teknik Eksplorasi</h3>
+                            <div class="ledger-org">35 Mahasiswa · Lab Eksplorasi ITERA</div>
+                        </div>
+                        <div class="ledger-detail">Membimbing dan menilai 35 mahasiswa dalam interpretasi data eksplorasi serta pemetaan spasial menggunakan <strong>ArcGIS</strong> dan <strong>QGIS</strong>.</div>
+                    </div>
+                    <div class="ledger-row">
+                        <div class="ledger-period mono">Jan – Jun 2026</div>
+                        <div class="ledger-role">
+                            <h3>Pengolahan Bahan Galian</h3>
+                            <div class="ledger-org">30 Mahasiswa · Mineral Processing</div>
+                        </div>
+                        <div class="ledger-detail">Mengawasi sesi praktikum pengolahan mineral untuk 30 mahasiswa sekaligus menyusun modul praktikum dan materi pembelajaran.</div>
+                    </div>
+                    <div class="ledger-row">
+                        <div class="ledger-period mono">Jan – Jun 2026</div>
+                        <div class="ledger-role">
+                            <h3>Geologi Struktur & Dinamik</h3>
+                            <div class="ledger-org">25 Mahasiswa · Pemetaan Lapangan</div>
+                        </div>
+                        <div class="ledger-detail">Membimbing 25 mahasiswa dalam pengambilan, pengolahan, manajemen, dan interpretasi data struktur geologi lapangan.</div>
+                    </div>
+                    <div class="ledger-row">
+                        <div class="ledger-period mono">Jun 2023 – Des 2025</div>
+                        <div class="ledger-role">
+                            <h3>Kimia Dasar I & II</h3>
+                            <div class="ledger-org">5 Semester · Fakultas Sains ITERA</div>
+                        </div>
+                        <div class="ledger-detail">Mengawasi dan mengevaluasi sesi praktikum mahasiswa serta memastikan kepatuhan prosedur keselamatan kerja laboratorium (<strong>K3 Lab</strong>).</div>
+                    </div>
+                </div>
+
+                <!-- Group 3: Organization -->
+                <div class="ledger-group-title mono reveal">03 // Kepemimpinan & Organisasi</div>
+                <div class="ledger reveal">
+                    <div class="ledger-row">
+                        <div class="ledger-period mono">Mar 2024 – Feb 2025</div>
+                        <div class="ledger-role">
+                            <h3>HMTA ITERA</h3>
+                            <div class="ledger-org">Himpunan Mahasiswa Teknik Pertambangan</div>
+                        </div>
+                        <div class="ledger-detail">Staff Departemen Internal Affairs, <strong>PIC Riuh Wisuda HMTA</strong> (Juli 2024), Koordinator program kerja <strong>MIKRO (Mining Nongkrong)</strong>, dan <strong>Kepala Divisi Fundraising MINERFESTO 2024</strong>.</div>
+                    </div>
+                    <div class="ledger-row">
+                        <div class="ledger-period mono">Mei – Okt 2024</div>
+                        <div class="ledger-role">
+                            <h3>KM ITERA</h3>
+                            <div class="ledger-org">Kabinet Mahasiswa ITERA</div>
+                        </div>
+                        <div class="ledger-detail">Staff Tim Ahli Kementerian Koordinasi Ekonomi Kreatif (Eventual Affairs) & <strong>Sekretaris 2 IIBFE 2024</strong> (<em>ITERA Investment Business and Forum Expo</em>).</div>
+                    </div>
+                </div>
+
+                <!-- Credentials & Tools Split -->
+                <div class="creds-split reveal" id="credentials">
+                    <div class="creds-col">
+                        <span class="eyebrow mono">Certifications</span>
+                        <h3>Sertifikasi Resmi & Standarisasi</h3>
+
+                        <div class="cert-line">
+                            <div>
+                                <strong>SMK3 — SNI ISO 45001:2018</strong>
+                                <small>Badan Standardisasi Nasional (BSN) · Okt 2026</small>
+                            </div>
+                            <span class="cert-badge mono">Sangat Baik</span>
+                        </div>
+                        <div class="cert-line">
+                            <div>
+                                <strong>Manajemen Risiko — SNI ISO 31000</strong>
+                                <small>Badan Standardisasi Nasional (BSN) · Okt 2026</small>
+                            </div>
+                            <span class="cert-badge mono">Sangat Baik</span>
+                        </div>
+                        <div class="cert-line">
+                            <div>
+                                <strong>Asisten Praktikum & Magang Laboran</strong>
+                                <small>FTI & Fakultas Sains ITERA · 2024 – 2026</small>
+                            </div>
+                            <span class="cert-badge mono">5 Sertifikat</span>
+                        </div>
+                    </div>
+
+                    <div class="creds-col">
+                        <span class="eyebrow mono">Toolkit & Capabilities</span>
+                        <h3>Software Tambang, GIS & Kompetensi</h3>
+
+                        <div class="tools-flow">
+                            <span class="tool-tag">ArcGIS</span>
+                            <span class="tool-tag">QGIS</span>
+                            <span class="tool-tag">Global Mapper</span>
+                            <span class="tool-tag">Google Earth Engine</span>
+                            <span class="tool-tag">Google Earth Pro</span>
+                            <span class="tool-tag">AutoCAD</span>
+                            <span class="tool-tag">LogPlot 8</span>
+                            <span class="tool-tag">Microsoft Excel</span>
+                            <span class="tool-tag">Word & PowerPoint</span>
+                            <span class="tool-tag">Canva</span>
+                            <span class="tool-tag">Cycle Time & Match Factor</span>
+                            <span class="tool-tag">IPCC Tier 1 Carbon</span>
+                            <span class="tool-tag">HSE / K3 Inspection</span>
+                            <span class="tool-tag">CSR Planning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MINIMAL EDITORIAL CONTACT SECTION -->
+        <section class="contact-section" id="contact">
+            <div class="container reveal">
+                <span class="eyebrow mono">Get In Touch</span>
+                <h2 class="contact-headline">
+                    Siap berkontribusi di tim <em>Mining, HSE, atau ESG</em> Anda.
+                </h2>
+
+                <div class="contact-email-wrap">
+                    <a href="mailto:muti.afifah24@gmail.com" class="contact-email-big">muti.afifah24@gmail.com</a>
+                    <button type="button" class="copy-pill mono" id="copyEmailBtn">Salin Email</button>
+                </div>
+
+                <div class="contact-socials mono">
+                    <a href="https://www.linkedin.com/in/yulianamutiafifah" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    <a href="https://wa.me/62895602895189" target="_blank" rel="noopener noreferrer">WhatsApp (0895-6028-95189) ↗</a>
+                    <a href="https://github.com/mutiafifah24" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span>© 2026 Yuliana Muti Afifah, S.T. — Teknik Pertambangan ITERA</span>
+            <span class="mono">Mining Engineering · Carbon GIS · HSE · CSR</span>
+        </div>
+    </footer>
+
+    <!-- PROJECT LIGHTBOX MODAL -->
+    <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-dialog">
+            <div class="modal-topbar">
+                <span class="eyebrow mono" id="modalKicker" style="margin-bottom:0;">PROJECT DETAIL</span>
+                <button class="modal-close" id="modalCloseBtn" aria-label="Tutup modal">✕</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // 1. Project Filter
+            const filterRow = document.getElementById("filterRow");
+            const items = Array.from(document.querySelectorAll(".work-item"));
+
+            filterRow.addEventListener("click", (e) => {
+                const btn = e.target.closest(".filter-btn");
+                if (!btn) return;
+                const cat = btn.dataset.filter;
+                filterRow.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                items.forEach((item) => {
+                    const show = cat === "all" || item.dataset.cat === cat;
+                    item.classList.toggle("is-hidden", !show);
+                });
+            });
+
+            // 2. Lightbox Modal
+            const projectData = {
+                p1: {
+                    kicker: "ENVIRONMENTAL GIS · LIVE WEBGIS",
+                    title: "Carbon Emission Estimation & Spatial Analysis (Provinsi Lampung)",
+                    img: "assets/project-carbon.jpeg",
+                    overview: "Penilaian emisi dan stok karbon skala Provinsi Lampung melalui pengolahan data tutupan lahan, dataset ESA CCI Biomass, Google Earth Engine, ArcGIS, dan QGIS.",
+                    solution: "Menerapkan analisis spasial GIS dan metode estimasi biomassa untuk memetakan Stok Karbon 2020 (Ton C/ha) serta potensi Emisi Karbon (Ton CO2-eq) dalam peta WebGIS interaktif.",
+                    result: "Menghasilkan visualisasi spasial variasi stok dan emisi karbon lintas kabupaten/kota di Provinsi Lampung yang mendukung monitoring lingkungan dan pengelolaan lahan berkelanjutan.",
+                    link: "https://mutiafifah24.github.io/portofolioemisikarbon/",
+                    linkText: "Buka Live WebGIS Emisi Karbon ↗"
+                },
+                p2: {
+                    kicker: "HSE / OCCUPATIONAL HEALTH & SAFETY",
+                    title: "K3 Inspection & Corrective Action Monitoring Dashboard",
+                    img: "assets/project-hse.jpeg",
+                    overview: "Dashboard monitoring Keselamatan dan Kesehatan Kerja (K3) untuk mengorganisasi catatan inspeksi lapangan, potensi bahaya kerja, dan tindak lanjut tindakan perbaikan.",
+                    solution: "Memusatkan catatan inspeksi, klasifikasi kategori temuan (APD, Bekerja di Ketinggian, Kelistrikan, Housekeeping, Scaffolding), serta tren insiden & near-miss 6 bulan terakhir.",
+                    result: "Menyajikan KPI keselamatan secara jelas (342 pekerja aktif, 0 kecelakaan LTI, 145.280 jam kerja aman, 240 hari zero accident) untuk mempercepat tindak lanjut isu K3 prioritas.",
+                    link: "https://mutiafifah24.github.io/Portofolio_K3/#tabel-temuan",
+                    linkText: "Buka Live Dashboard K3 ↗"
+                },
+                p3: {
+                    kicker: "CSR & SUSTAINABLE MINING",
+                    title: "CSR Program Planning — PT Aneka Sumberbumi Jaya",
+                    img: "assets/project-csr.jpeg",
+                    overview: "Perencanaan program Corporate Social Responsibility (CSR) dan pemberdayaan masyarakat di sekitar operasional PT Aneka Sumberbumi Jaya.",
+                    solution: "Merumuskan 12 program berbasis kebutuhan masyarakat lokal lintas 3 sektor utama (Pendidikan, Ekonomi, Kesehatan & Infrastruktur) dengan rencana anggaran Rp 226 Juta selama 5 bulan.",
+                    result: "Menghasilkan proposal & dashboard perencanaan CSR terstruktur (Faskes, Air Bersih, Renovasi Sekolah, UMKM, Beasiswa, Pertanian) untuk kesejahteraan masyarakat lingkar tambang.",
+                    link: "https://mutiafifah24.github.io/dashnoard-csr/",
+                    linkText: "Buka Live Dashboard CSR ↗"
+                },
+                p4: {
+                    kicker: "FINAL RESEARCH PROJECT (TUGAS AKHIR 2026)",
+                    title: "Analisis Emisi Karbon & Perubahan Tutupan Lahan Bekas Tambang Batubara",
+                    img: "assets/project-reclamation.jpeg",
+                    overview: "Riset tugas akhir Teknik Pertambangan ITERA di Desa Gedong Haji, Lampung Tengah mengenai deforestasi, perubahan tutupan lahan, dan emisi karbon di area bekas galian tambang batubara.",
+                    solution: "Pengolahan peta tutupan lahan multi-temporal (2005, 2010, 2015, 2020, 2024) dan distribusi logam tanah (Fe, Mn, Zn, Cu) menggunakan ArcGIS & QGIS, serta perhitungan biomassa dan karbon metode IPCC Tier 1.",
+                    result: "Menyajikan peta tematik geokimia tanah, evolusi tutupan lahan, tabel estimasi emisi karbon, dan laporan teknis untuk evaluasi reklamasi pascatambang.",
+                    link: "",
+                    linkText: ""
+                }
+            };
+
+            const modal = document.getElementById("projectModal");
+            const modalBody = document.getElementById("modalBody");
+            const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+            function openModal(id) {
+                const d = projectData[id];
+                if (!d) return;
+                document.getElementById("modalKicker").textContent = d.kicker;
+                modalBody.innerHTML = `
+                    <img src="${d.img}" alt="${d.title}" class="modal-img">
+                    <div class="modal-body">
+                        <div>
+                            <h3 id="modalTitle" style="font-size:1.5rem;line-height:1.22;">${d.title}</h3>
+                        </div>
+                        <p style="font-size:0.94rem;color:var(--text-muted);">${d.overview}</p>
+                        <div class="modal-cols">
+                            <div>
+                                <h5 class="mono">Solusi & Metodologi</h5>
+                                <p>${d.solution}</p>
+                            </div>
+                            <div>
+                                <h5 class="mono">Hasil Utama</h5>
+                                <p>${d.result}</p>
+                            </div>
+                        </div>
+                        ${d.link ? `<div style="margin-top:0.35rem;"><a href="${d.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${d.linkText}</a></div>` : ""}
+                    </div>
+                `;
+                modal.classList.add("open");
+                document.body.style.overflow = "hidden";
+                modalCloseBtn.focus();
+            }
+
+            function closeModal() {
+                modal.classList.remove("open");
+                document.body.style.overflow = "";
+            }
+
+            document.querySelectorAll(".open-modal").forEach((el) => {
+                el.addEventListener("click", () => openModal(el.dataset.id));
+            });
+
+            modalCloseBtn.addEventListener("click", closeModal);
+            modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+            });
+
+            // 3. Copy Email
+            const copyEmailBtn = document.getElementById("copyEmailBtn");
+            const toast = document.getElementById("toast");
+            let tId = null;
+            copyEmailBtn.addEventListener("click", async () => {
+                try {
+                    await navigator.clipboard.writeText("muti.afifah24@gmail.com");
+                    toast.textContent = "Email disalin: muti.afifah24@gmail.com";
+                } catch {
+                    toast.textContent = "muti.afifah24@gmail.com";
+                }
+                toast.classList.add("show");
+                clearTimeout(tId);
+                tId = setTimeout(() => toast.classList.remove("show"), 2800);
+            });
+
+            // 4. Directional Slide-In Scroll Reveal + Hero Parallax + Scroll Progress + Active Slide Dots
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+            );
+            document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+            // Also stagger slide-left onto individual ledger rows
+            document.querySelectorAll(".ledger-row").forEach((row, idx) => {
+                row.classList.add("reveal", "slide-left");
+                row.style.transitionDelay = `${(idx % 4) * 70}ms`;
+                observer.observe(row);
+            });
+
+            const scrollProgress = document.getElementById("scrollProgress");
+            const heroParallaxImg = document.getElementById("heroParallaxImg");
+            const heroContent = document.getElementById("heroContent");
+            const slideDots = Array.from(document.querySelectorAll(".slide-dot-link"));
+            const sectionIds = ["top", "work", "experience", "credentials", "contact"];
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            function onScrollMotion() {
+                const scrollY = window.scrollY;
+                const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+                // Top progress bar
+                if (scrollProgress) {
+                    scrollProgress.style.width = `${Math.min(100, (scrollY / maxScroll) * 100).toFixed(2)}%`;
+                }
+
+                // Cinematic hero slide-parallax when scrolling away from hero
+                if (!reducedMotion && scrollY < window.innerHeight * 1.2) {
+                    const p = Math.min(1, scrollY / window.innerHeight);
+                    if (heroParallaxImg) {
+                        heroParallaxImg.style.transform = `translate3d(0, ${(p * 90).toFixed(1)}px, 0) scale(${(1.06 + p * 0.08).toFixed(3)})`;
+                    }
+                    if (heroContent) {
+                        heroContent.style.transform = `translate3d(0, ${(-p * 36).toFixed(1)}px, 0)`;
+                        heroContent.style.opacity = String(Math.max(0.15, 1 - p * 0.85));
+                    }
+                }
+
+                // Update active right-edge slide indicator dot
+                let activeId = "top";
+                if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+                    activeId = "contact";
+                } else {
+                    for (const id of sectionIds) {
+                        const el = document.getElementById(id);
+                        if (el && el.getBoundingClientRect().top <= 260) {
+                            activeId = id;
+                        }
+                    }
+                }
+                slideDots.forEach((dot) => {
+                    dot.classList.toggle("active", dot.dataset.section === activeId);
+                });
+            }
+
+            window.addEventListener("scroll", onScrollMotion, { passive: true });
+            onScrollMotion();
+        })();
+    </script>
+</body>
+</html>
